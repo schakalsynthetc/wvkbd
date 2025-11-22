@@ -27,8 +27,9 @@ kbd_do_exec(struct kbd *kb, struct key *k, uint32_t time) {
 	if (pid == 0)
 		execl("/bin/sh", "-c", k->exec, NULL);
 	else if (pid < 0) {
-		fprintf(stderr,"spawn failed: '%s' pid: %d time: %d\n", k->exec, pid, time);
-	} 
+		fprintf(stderr, "spawn failed: '%s' pid: %d time: %d\n", k->exec, pid,
+		        time);
+	}
 }
 
 void
