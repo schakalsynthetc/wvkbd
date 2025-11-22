@@ -163,6 +163,7 @@ static struct layout layouts[NumLayouts] = {
  * - layout: layout to switch to when key is pressed
  */
 static struct key keys_full[] = {
+  {"X", "X", 1.0, Exec, .scheme = 1, .exec = "/usr/local/bin/wvkbd-mobintl-exec"},
   {"Esc", "Esc", 1.0, Code, KEY_ESC, .scheme = 1},
   {"Ctr", "Ctr", 1.0, Mod, Ctrl, .scheme = 1},
   {"Tab", "Tab", 1.0, Code, KEY_TAB, .scheme = 1},
