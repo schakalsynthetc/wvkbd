@@ -1,6 +1,7 @@
 #include "proto/virtual-keyboard-unstable-v1-client-protocol.h"
 #include <linux/input-event-codes.h>
 #include <stdio.h>
+#include <unistd.h>
 #include <sys/mman.h>
 #include "keyboard.h"
 #include "drw.h"
@@ -17,6 +18,18 @@
 #error "make sure to define KEYMAP"
 #endif
 #include KEYMAP
+
+void
+kbd_do_exec(struct kbd *kb, struct key *k, uint32_t time) {
+
+	pid_t pid = fork();
+
+	if (pid == 0)
+		execl("/bin/sh", "-c", k->exec, NULL);
+	else if (pid < 0) {
+		fprintf(stderr,"spawn failed: '%s' pid: %d time: %d\n", k->exec, pid, time);
+	} 
+}
 
 void
 kbd_switch_layout(struct kbd *kb, struct layout *l) {
@@ -332,6 +345,12 @@ kbd_press_key(struct kbd *kb, struct key *k, uint32_t time) {
 		                            WL_KEYBOARD_KEY_STATE_PRESSED);
 		if (kb->print || kb->print_intersect)
 			kbd_print_key_stdout(kb, k);
+		break;
+	case Exec:
+		if (k->exec == NULL)
+			fprintf(stderr, "oops, exec with null command name\n");
+		else
+			kbd_do_exec(kb, k, time);
 		break;
 	default:
 		break;

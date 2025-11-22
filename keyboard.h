@@ -25,6 +25,7 @@ enum key_type {
 	Compose,   // Compose modifier key, switches to a specific associated layout
 	           // upon next keypress
 	EndRow,    // Incidates the end of a key row
+	Exec,	   // Spawn executable to take an action
 	Last,      // Indicated the end of a layout
 };
 
@@ -61,8 +62,7 @@ struct key {
 	const double width;      // relative width (1.0)
 	const enum key_type type;
 
-	const uint32_t
-	  code;                  /* code: key scancode or modifier name (see
+	const uint32_t code;     /* code: key scancode or modifier name (see
 	                          *   `/usr/include/linux/input-event-codes.h` for scancode names, and
 	                          *   `keyboard.h` for modifiers)
 	                          *   XKB keycodes are +8 */
@@ -75,6 +75,7 @@ struct key {
 	// actual coordinates on the surface (pixels), will be computed automatically
 	// for all keys
 	uint32_t x, y, w, h;
+	const char *exec;
 };
 
 struct layout {
